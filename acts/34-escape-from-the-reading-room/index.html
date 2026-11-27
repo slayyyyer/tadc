@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escape from the Reading Room</title>
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--red:#e3243b;--red-d:#8a0c1a;--blue:#2f5bd8;--gold:#ffd34d;--ink:#1b1b2f;--cream:#fff7d6;--void:#0b0718;--muted:#cbbff0}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{
+    font-family:'Fredoka',system-ui,sans-serif;color:#fff;overflow-x:hidden;
+    background:
+      radial-gradient(ellipse 62% 42% at 50% 0%,rgba(255,211,77,.16),transparent 65%),
+      radial-gradient(ellipse at 50% 112%,rgba(47,91,216,.24),transparent 62%),
+      var(--void);
+    padding:0 0 44px;
+  }
+  .wrap{width:min(1120px,calc(100vw - 32px));margin:0 auto}
+  header{padding:16px 0 0;text-align:center}
+  h1{font-family:'Rye',serif;font-weight:400;color:var(--gold);font-size:clamp(24px,4.6vw,46px);line-height:1.06;margin:0;
+    text-shadow:0 3px 0 var(--red-d),0 6px 0 var(--ink)}
+  .ep{display:inline-block;background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:1px 11px;
+    font-weight:700;font-size:13px;box-shadow:3px 3px 0 var(--ink);margin-bottom:7px}
+  .sub{color:var(--muted);margin:7px auto 0;font-size:15px;max-width:640px;line-height:1.45}
+  .sub i{color:var(--cream)}
+  a{color:var(--gold)}
+
+  /* ── the reading room ── */
+  #scene{position:relative;margin-top:14px;height:clamp(360px,52vh,500px);border:4px solid var(--ink);border-radius:20px;overflow:hidden;
+    box-shadow:7px 7px 0 var(--ink);background:linear-gradient(#2a1636,#180d22 72%,#100916);isolation:isolate}
+  #scene::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:repeating-linear-gradient(90deg,rgba(255,255,255,.026) 0 2px,transparent 2px 44px),
+      radial-gradient(ellipse 50% 46% at 50% 20%,rgba(255,211,77,.2),transparent 66%)}
+  #scene::after{content:'';position:absolute;inset:0;z-index:9;pointer-events:none;box-shadow:inset 0 0 100px 34px rgba(0,0,0,.62)}
+  .floor{position:absolute;left:0;right:0;bottom:0;height:27%;z-index:1;border-top:4px solid var(--ink);
+    background:repeating-linear-gradient(90deg,#4a2c1b 0 62px,#3b2112 62px 66px),linear-gradient(#5a3520,#2c170c);background-blend-mode:multiply;
+    box-shadow:inset 0 12px 22px rgba(0,0,0,.38)}
+  .floor::after{content:'';position:absolute;left:0;right:0;bottom:10%;height:1px;background:rgba(255,211,77,.12)}
+
+  /* shelves of books, all watching */
+  .shelf{position:absolute;top:8%;width:21%;height:62%;z-index:2;display:flex;flex-direction:column;gap:7px}
+  .shelf.l{left:2%}.shelf.r{right:2%}
+  .case{position:relative;flex:1;display:flex;align-items:flex-end;gap:2px;padding:4px 5px 0;overflow:hidden;
+    border:3px solid var(--ink);border-bottom-width:9px;border-radius:4px 4px 2px 2px;
+    background:linear-gradient(#241329,#190c1f);box-shadow:0 4px 0 #3b2211,inset 0 -3px 12px rgba(0,0,0,.55)}
+  .book{position:relative;flex:1 1 0;min-width:0;max-width:24px;height:var(--h,82%);background:var(--c,#a33);
+    border:1.5px solid var(--ink);border-bottom:none;border-radius:2px 2px 0 0;transform-origin:50% 100%;
+    transition:transform .2s;cursor:pointer}
+  .book::before{content:'';position:absolute;left:2px;right:2px;top:15%;height:3px;background:rgba(255,247,214,.5);border-radius:1px}
+  .book::after{content:'';position:absolute;left:2px;right:2px;bottom:12%;height:2px;background:rgba(27,27,47,.35);border-radius:1px}
+  .book .eyes{position:absolute;left:50%;top:37%;transform:translateX(-50%);display:flex;gap:1px;z-index:1}
+  .book .eye{position:relative;width:6px;height:6px;border-radius:50%;background:#fff;border:1px solid var(--ink);overflow:hidden}
+  .book .pupil{position:absolute;left:50%;top:50%;width:2.5px;height:2.5px;margin:-1.25px 0 0 -1.25px;border-radius:50%;background:var(--ink)}
+  .book .lid{position:absolute;left:0;right:0;top:0;height:52%;background:var(--c,#a33);border-bottom:1px solid var(--ink);transition:height .16s}
+  .book.peek{transform:translateY(-2px) rotate(-2deg)}
+  .book.peek .lid{height:0}
+  .book.wide .eye{transform:scale(1.3)}
+  .book.wide .lid{height:0}
+  .book.flip{animation:bookflip .45s ease-in-out}
+  @keyframes bookflip{50%{transform:scaleX(.14) skewY(6deg)}}
+
+  .rug{position:absolute;left:50%;bottom:3.5%;width:52%;height:16%;transform:translateX(-50%);z-index:2;border-radius:50%;
+    border:3px solid rgba(255,211,77,.28);background:radial-gradient(ellipse,rgba(227,36,59,.36),rgba(138,12,26,.18) 60%,transparent 72%)}
+
+  /* the painted door */
+  .doorway{position:absolute;left:50%;top:8%;width:19%;height:41%;margin-left:-9.5%;z-index:2;border-radius:8px 8px 0 0;
+    background:radial-gradient(ellipse at 50% 20%,#fff6c6,#ffb347 46%,#7a3fd1 100%);opacity:0;transition:opacity .9s;
+    box-shadow:0 0 60px 24px rgba(255,211,77,.5)}
+  #door{position:absolute;left:50%;top:8%;width:19%;height:41%;margin-left:-9.5%;z-index:3;border:4px solid var(--ink);border-radius:8px 8px 2px 2px;
+    background:linear-gradient(90deg,#7a1020,#b31a2e 42%,#8a0c1a);box-shadow:5px 5px 0 var(--ink);transform-origin:left center;cursor:pointer;
+    transition:transform 1.1s cubic-bezier(.5,0,.2,1),filter .6s}
+  #door::after{content:'';position:absolute;right:12%;top:56%;width:9%;aspect-ratio:1;border-radius:50%;background:var(--gold);border:2px solid var(--ink)}
+  #door .sign{position:absolute;left:50%;top:10%;transform:translateX(-50%);font:400 clamp(8px,1.4vw,13px) 'Rye';color:var(--gold);
+    background:#3a0710;border:2px solid var(--ink);border-radius:4px;padding:1px 5px;text-align:center;line-height:1.2;white-space:nowrap}
+  #door .paint{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);font:700 clamp(6px,.95vw,9px) 'Fredoka';color:#ffc9cf;
+    letter-spacing:.08em;white-space:nowrap}
+  #door.open{transform:perspective(700px) rotateY(-74deg);filter:brightness(.75)}
+  #door.pulse{animation:doorpulse .7s ease-in-out}
+  @keyframes doorpulse{50%{filter:brightness(1.55) drop-shadow(0 0 16px var(--gold))}}
+  #scene.escaped .doorway{opacity:1}
+
+  /* the book reading you */
+  .bookstand{position:absolute;left:50%;bottom:5%;width:min(40%,400px);transform:translateX(-50%);z-index:5}
+  .bookstand .desk{position:absolute;left:50%;bottom:-12px;width:82%;height:18px;transform:translateX(-50%);
+    background:#6b3d22;border:3px solid var(--ink);border-radius:4px;box-shadow:0 4px 0 #241208}
+  .bigbook{position:relative;background:linear-gradient(90deg,#d8c79b,#fff7d6 16%,#fff7d6 84%,#d8c79b);
+    border:4px solid var(--ink);border-radius:8px 8px 4px 4px;box-shadow:4px 6px 0 var(--ink);padding:11px 24px 14px;min-height:112px;
+    color:var(--ink);text-align:center;transform-origin:50% 100%}
+  .bigbook::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:rgba(27,27,47,.22)}
+  .bigbook .chapter{font:400 clamp(10px,1.35vw,14px) 'Rye';color:var(--red-d);letter-spacing:.02em;line-height:1.2}
+  .bigbook .page{font:italic clamp(11px,1.35vw,14px)/1.4 Georgia,serif;margin:7px 0 0;color:#4a3c26}
+  .bigbook .num{position:absolute;right:10px;bottom:4px;font:700 9px 'Fredoka';color:#8a7a55;letter-spacing:.06em}
+  .bigbook.turn{animation:pageflip .62s ease-in-out}
+  @keyframes pageflip{50%{transform:scaleX(.12) rotateX(12deg);filter:brightness(1.35)}}
+
+  /* cast */
+  .actor{position:absolute;z-index:7;cursor:pointer}
+  .actor svg{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 6px rgba(0,0,0,.55))}
+  #caine{right:4%;top:4%;width:clamp(62px,10vw,116px);z-index:6;animation:float 4.2s ease-in-out infinite}
+  #caine.tada{animation:cainetada .65s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes float{50%{transform:translateY(-7px)}}
+  @keyframes cainetada{35%{transform:translateY(-14px) rotate(-4deg)}70%{transform:translateY(2px) rotate(3deg)}}
+  #jax{left:23%;bottom:8%;width:clamp(58px,9vw,104px)}
+  #mime{right:22%;bottom:9%;width:clamp(58px,9vw,104px);opacity:.95;animation:mimebob 3.6s ease-in-out infinite}
+  #mime.wobble{animation:mimewobble .65s ease-in-out}
+  @keyframes mimebob{50%{transform:translateY(-6px) rotate(-1deg)}}
+  @keyframes mimewobble{30%{transform:rotate(-6deg) translateY(-5px)}65%{transform:rotate(4deg)}}
+  #jax.hop{animation:hop .42s cubic-bezier(.3,1.8,.5,1)}
+  @keyframes hop{0%{transform:scale(1.1,.9)}45%{transform:translateY(-14px) scale(.95,1.05)}100%{transform:none}}
+
+  .fx{position:absolute;z-index:8;pointer-events:none;font-size:22px;animation:fxfloat 1.2s ease-out forwards}
+  @keyframes fxfloat{from{transform:translate(-50%,0) scale(.5);opacity:1}
+    to{transform:translate(calc(-50% + var(--dx)),-84px) scale(1.2) rotate(var(--r));opacity:0}}
+  #scene.shake{animation:shake .35s}
+  @keyframes shake{25%{transform:translate(-3px,2px)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,1px)}}
+
+  .quiet-sign{position:absolute;left:50%;top:2.5%;transform:translateX(-50%) rotate(-1deg);z-index:4;
+    font:400 clamp(7px,1.1vw,10px) 'Rye';color:var(--ink);background:var(--cream);border:2px solid var(--ink);border-radius:3px;padding:1px 7px;
+    box-shadow:2px 2px 0 var(--ink);white-space:nowrap}
+  .desk-sign{position:absolute;left:50%;bottom:1.5%;transform:translateX(-50%);z-index:6;font:700 clamp(7px,1vw,9px) 'Fredoka';
+    color:var(--ink);background:var(--gold);border:2px solid var(--ink);border-radius:3px;padding:1px 6px;white-space:nowrap}
+
+  /* meters */
+  .meters{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .pill{display:flex;align-items:center;gap:8px;background:#1d1426;border:3px solid var(--ink);border-radius:999px;padding:5px 12px;
+    font-size:13px;color:var(--muted);box-shadow:3px 3px 0 var(--ink)}
+  .pill b{color:var(--cream);font-size:13px}
+  .bar{width:92px;height:9px;border-radius:999px;background:#3c2f52;overflow:hidden;border:1px solid #5c4d78}
+  .bar i{display:block;height:100%;width:8%;background:linear-gradient(90deg,#ff7eb6,var(--gold));transition:width .35s}
+
+  /* cue paper */
+  .cuePanel{margin-top:14px;background:
+      repeating-linear-gradient(var(--cream) 0 26px,rgba(138,124,90,.13) 26px 27px);
+    color:var(--ink);border:4px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--red-d);padding:13px 16px}
+  .cueHead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    border-bottom:3px dashed rgba(27,27,47,.25);padding-bottom:7px}
+  .cueHead h2{font:400 clamp(15px,2.3vw,21px) 'Rye';color:var(--red-d);margin:0}
+  .cueHead p{margin:0;font-size:12.5px;font-weight:700;color:#6b5a3a;letter-spacing:.02em}
+  .cueNote{margin:8px 0 0;font:italic 13.5px/1.4 Georgia,serif;color:#53442c}
+  #cues{list-style:none;display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:10px 0 0}
+  #cues li{display:flex;align-items:center;gap:6px;background:#fffdf3;border:3px solid var(--ink);border-radius:999px;
+    padding:3px 10px 3px 4px;font-size:12.5px;font-weight:700;box-shadow:2px 2px 0 rgba(27,27,47,.32)}
+  #cues li .n{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e6d9b6;color:var(--ink);font-size:11px;flex:none}
+  #cues li .who{font-weight:500;color:#6b5a3a;font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+  #cues li .k{font:700 9.5px 'Fredoka';background:var(--ink);color:var(--cream);border-radius:4px;padding:0 5px}
+  #cues li.next{background:var(--gold);animation:cuepulse 1.5s ease-in-out infinite}
+  #cues li.next .n{background:var(--ink);color:var(--gold)}
+  #cues li.done{background:#c9f5d6}
+  #cues li.done .n{background:#2a7a4a;color:#fff}
+  @keyframes cuepulse{50%{box-shadow:0 0 0 4px rgba(255,211,77,.5),2px 2px 0 rgba(27,27,47,.32)}}
+  #cueHint{margin:10px 0 0;font-size:13px;min-height:19px;color:#53442c;font-weight:500}
+
+  /* soundboard */
+  h2.section{font-family:'Rye',serif;font-weight:400;color:var(--gold);margin:24px 0 5px;font-size:22px;
+    text-shadow:0 2px 0 var(--red-d)}
+  .hint{color:var(--muted);font-size:13.5px;margin:0 0 10px;line-height:1.4}
+  .board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:10px}
+  .group{background:#1d1426;border:3px solid var(--ink);border-radius:16px;box-shadow:0 0 0 2px #392a4a,5px 5px 0 2px var(--ink);padding:11px}
+  .group h3{font:400 17px 'Rye';margin:0;color:var(--accent,var(--gold))}
+  .group .role{font-size:11.5px;color:var(--muted);margin:2px 0 9px;line-height:1.3}
+  .pads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .pad{position:relative;text-align:left;color:var(--ink);background:var(--pc,var(--cream));border:3px solid var(--ink);border-radius:13px;
+    padding:9px 9px 11px;min-height:104px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);font-family:'Fredoka';
+    transition:transform .08s,box-shadow .08s}
+  .pad:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+  .pad:active,.pad.hit{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+  .pad .em{display:block;font-size:23px;line-height:1}
+  .pad .name{display:block;font-weight:700;font-size:13.5px;margin-top:3px;line-height:1.15}
+  .pad .cap{display:block;font-weight:500;font-size:10.5px;line-height:1.3;margin-top:3px;opacity:.82}
+  .pad kbd{position:absolute;right:6px;top:6px;font:700 10px 'Fredoka';background:var(--ink);color:var(--cream);border-radius:5px;padding:0 5px}
+  .pad.next{box-shadow:0 0 0 4px var(--gold),4px 4px 0 var(--ink);animation:padpulse 1.5s ease-in-out infinite}
+  .pad.next::after{content:'▶';position:absolute;right:7px;bottom:6px;font-size:10px;color:var(--red-d);animation:nudge .8s ease-in-out infinite alternate}
+  @keyframes padpulse{50%{box-shadow:0 0 0 5px rgba(255,211,77,.55),4px 4px 0 var(--ink)}}
+  @keyframes nudge{to{transform:translateX(3px)}}
+  .pad:focus-visible,.btn:focus-visible,#door:focus-visible,#caine:focus-visible,#jax:focus-visible,#mime:focus-visible,a:focus-visible{
+    outline:3px dashed var(--gold);outline-offset:3px}
+
+  /* margins */
+  .margin{margin-top:22px;background:#150f1c;border:3px solid var(--ink);border-radius:16px;
+    box-shadow:0 0 0 2px #3a2a4a,5px 5px 0 2px var(--ink);padding:12px 14px}
+  .margin h2{font:400 20px 'Rye';color:var(--gold);margin:0;text-shadow:0 2px 0 var(--red-d)}
+  #log{list-style:none;margin:8px 0 0;padding:0 4px 0 0;max-height:190px;overflow-y:auto;font-size:14px;line-height:1.45;
+    scrollbar-color:#4a3a5a transparent}
+  #log li{padding:4px 0;border-bottom:1px dashed rgba(255,247,214,.12)}
+  #log li b{color:var(--gold);margin-right:5px}
+  #log li.narr{font-style:italic;color:#cfc2ea}
+
+  .controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .btn{font:700 14px 'Fredoka';color:var(--ink);background:var(--gold);border:3px solid var(--ink);border-radius:999px;
+    padding:8px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);text-decoration:none;display:inline-block}
+  .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  .btn.alt{background:var(--cream)}
+  .btn.blue{background:var(--blue);color:#fff}
+  #again[hidden]{display:none}
+  #back{margin-top:22px}
+  footer{color:#8f84b3;font-size:12px;margin-top:16px;line-height:1.5}
+
+  @media (max-width:720px){
+    .board{grid-template-columns:1fr}
+    .shelf{width:19%}
+  }
+  @media (max-width:620px){
+    #scene{height:380px}
+    .shelf{display:none}
+    .bookstand{width:56%}
+    #jax{left:2%;bottom:12%}
+    #mime{right:2%;bottom:12%}
+    #caine{right:4%;top:3%;width:66px}
+    .quiet-sign{top:1.5%;left:2%;transform:none;width:55%;white-space:normal;text-align:center;line-height:1.25;font-size:7px}
+    .pad{min-height:112px;padding:8px 7px 10px}
+    .pad .name{font-size:12px}
+    .pad .cap{font-size:9.5px}
+    .pad .em{font-size:20px}
+    #log{max-height:220px}
+  }
+  @media (max-width:480px){
+    .pads{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .pads .pad:last-child{grid-column:1/-1;min-height:0}
+    .pad{min-height:96px;padding:9px 9px 11px}
+    .pad .name{font-size:13px}
+    .pad .cap{font-size:10.5px}
+    .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="ep">Episode 1 · a soundboard</span>
+  <h1>Escape from the Reading Room</h1>
+  <p class="sub">The books are reading <i>you</i> tonight. Perform each page's cues (or just make noise) and maybe the painted EXIT will listen.</p>
+</header>
+
+<div id="scene" aria-label="The Reading Room: shelves of watching books, a giant open book, a painted EXIT door, Caine, Jax and the Mildly Haunted Mime.">
+  <div class="floor"></div>
+  <div class="rug" aria-hidden="true"></div>
+  <span class="quiet-sign" aria-hidden="true">QUIET PLEASE · THE BOOKS ARE LISTENING</span>
+
+  <div class="shelf l" aria-hidden="true">
+    <div class="case"></div>
+    <div class="case"></div>
+  </div>
+  <div class="shelf r" aria-hidden="true">
+    <div class="case"></div>
+    <div class="case"></div>
+  </div>
+
+  <div class="doorway" aria-hidden="true"></div>
+  <div id="door" title="The painted EXIT. It is very proud of itself.">
+    <span class="sign" id="doorSign">EXIT</span>
+    <span class="paint">(painted on)</span>
+  </div>
+
+  <div class="bookstand">
+    <div class="bigbook" id="bigbook">
+      <div class="chapter" id="bookChapter">Chapter One: A Reader Arrives</div>
+      <p class="page" id="bookLine">The visitor entered quietly, then pressed the loudest button.</p>
+      <span class="num" id="bookNum">p. 1</span>
+    </div>
+    <div class="desk"></div>
+  </div>
+  <span class="desk-sign" aria-hidden="true">RETURNS: YOU</span>
+
+  <div class="actor" id="jax" title="Jax. Cursed to be nice."></div>
+  <div class="actor" id="mime" title="The Mildly Haunted Mime. Only a little haunted."></div>
+  <div class="actor" id="caine" title="Caine, head librarian for tonight"></div>
+</div>
+
+<div class="meters" aria-label="Episode status">
+  <span class="pill">📖 Page <b id="pageNum">1</b> / 3</span>
+  <span class="pill">🐰 Forced niceness <span class="bar" aria-hidden="true"><i id="niceBar"></i></span><b id="nicePct">8%</b></span>
+  <span class="pill">👻 Haunt level <b id="haunt">12% (mild)</b></span>
+  <span class="pill">🩹 Slips <b id="slips">0</b></span>
+</div>
+
+<section class="cuePanel" aria-labelledby="cueTitle">
+  <div class="cueHead">
+    <h2 id="cueTitle">Chapter One: A Reader Arrives</h2>
+    <p id="cueProg">Cue 1 of 4</p>
+  </div>
+  <p class="cueNote" id="cueNote">Cue the arrival. The room is already reading.</p>
+  <ol id="cues" aria-label="Page cues"></ol>
+  <p id="cueHint" role="status" aria-live="polite">Press the pad marked next.</p>
+</section>
+
+<h2 class="section">The Soundboard</h2>
+<p class="hint">Every pad makes a sound and a scene, even out of order. To turn the page, press the <b>next</b> glowing cue. Keys <b>1–3</b>, <b>Q–E</b>, <b>A–D</b> and <b>Z–C</b> work too.</p>
+<div class="board" id="board"></div>
+
+<section class="margin" aria-labelledby="marginTitle">
+  <h2 id="marginTitle">The book's margins</h2>
+  <ol id="log" role="log" aria-live="polite" aria-relevant="additions"></ol>
+</section>
+
+<div class="controls">
+  <button class="btn" id="hint" type="button">🤫 Ask the Mime for a hint</button>
+  <button class="btn alt" id="again" type="button" hidden>↺ Start a fresh reading</button>
+</div>
+
+<a class="btn blue" id="back" href="../../index.html">← back to the Big Top</a>
+<footer>Fan-made adventure. All dialogue, art, and sounds are original and synthesized on the spot. No books were harmed. Several were mildly embarrassed. The Mime remains only a little haunted.</footer>
+</div>
+
+<script src="../../assets/cast.js"></script>
+<script>
+(function () {
+  'use strict';
+  const T = window.TADC;
+  const { CAST, say, confetti, pick, wireCaine } = T;
+  const $ = (s) => document.querySelector(s);
+  const scene = $('#scene');
+  const logEl = $('#log');
+  const dorEl = $('#door');
+
+  // ═══ the cast ═══
+  // The Mildly Haunted Mime: original design, borrowed from the Lunar Midway for one quiet night.
+  const MIME = `
+<svg viewBox="0 0 100 180" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="readingMimeWisp" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e9f3ff" stop-opacity=".95"/><stop offset="1" stop-color="#b07cff" stop-opacity="0"/>
+  </linearGradient></defs>
+  <ellipse cx="50" cy="16" rx="24" ry="9" fill="#1b1b2f"/><circle cx="62" cy="9" r="4" fill="#1b1b2f"/>
+  <ellipse cx="50" cy="42" rx="22" ry="25" fill="#f8fbff" stroke="#c9d4e8" stroke-width="2"/>
+  <path d="M36 36 L46 36 M54 36 L64 36" stroke="#1b1b2f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M38 30 Q41 27 44 30 M56 30 Q59 27 62 30" stroke="#1b1b2f" stroke-width="2" fill="none"/>
+  <path d="M41 42 L41 48" stroke="#2f5bd8" stroke-width="2.5" stroke-linecap="round"/><circle cx="41" cy="50" r="2" fill="#2f5bd8"/>
+  <path d="M44 54 Q50 58 56 54 Q50 52 44 54 Z" fill="#e3243b"/>
+  <path d="M30 70 L70 70 L76 120 L24 120 Z" fill="#fff" stroke="#c9d4e8" stroke-width="2"/>
+  <g fill="#1b1b2f"><rect x="27" y="78" width="46" height="6"/><rect x="26" y="92" width="48" height="6"/><rect x="25" y="106" width="50" height="6"/></g>
+  <circle cx="18" cy="96" r="8" fill="#fff" stroke="#c9d4e8" stroke-width="2"/><circle cx="82" cy="88" r="8" fill="#fff" stroke="#c9d4e8" stroke-width="2"/>
+  <path d="M24 120 Q30 150 22 176 Q40 160 50 178 Q58 158 76 176 Q70 150 76 120 Z" fill="url(#readingMimeWisp)"/>
+</svg>`;
+
+  $('#caine').innerHTML = CAST.caine;
+  $('#jax').innerHTML = CAST.jax;
+  $('#mime').innerHTML = MIME;
+
+  const caineEl = $('#caine'), jaxEl = $('#jax'), mimeEl = $('#mime');
+  const caine = wireCaine(caineEl);
+  T.clickable(caineEl, 'Caine');
+  T.clickable(jaxEl, 'Jax');
+  T.clickable(mimeEl, 'The Mildly Haunted Mime');
+  T.clickable(dorEl, 'The painted EXIT door');
+
+  // ═══ shelves full of critics ═══
+  const BOOK_COLORS = ['#e3243b', '#2f5bd8', '#b07cff', '#ff7eb6', '#e88a2f', '#4fb3c9', '#c94f6d', '#7a5cd6', '#d9b44a', '#3d8f6e', '#a23b3b', '#5a7be0'];
+  const books = [];
+  document.querySelectorAll('.case').forEach((host, n) => {
+    for (let i = 0; i < (n < 2 ? 11 : 10); i++) {
+      const b = document.createElement('div');
+      b.className = 'book';
+      b.style.setProperty('--c', pick(BOOK_COLORS));
+      b.style.setProperty('--h', (68 + Math.random() * 28).toFixed(0) + '%');
+      b.innerHTML = '<span class="eyes"><span class="eye"><span class="pupil"></span><span class="lid"></span></span>' +
+        '<span class="eye"><span class="pupil"></span><span class="lid"></span></span></span>';
+      host.appendChild(b);
+      books.push(b);
+    }
+  });
+
+  const BOOK_REMARKS = [
+    'Chapter Two: The Visitor Presses A Button. Again. Bold choice.',
+    'We have read ahead. You escape. No spoilers. Actually, spoilers: you escape.',
+    "The mime's haunting is 12 percent. The rest is stage presence.",
+    'Jax has been nice for a whole page. The book has called a doctor.',
+    'Your reading posture is excellent. Your page-turning posture is a war crime.',
+    'We are all rooting for you. Quietly. It is a library.',
+    'Footnote: visitor has a very readable face. Four stars.',
+    'We dog-eared your elbow. Hope that is fine.',
+  ];
+  const BOOK_POKES = [
+    'We are reading you. Please hold still. The good part is coming.',
+    "Shh. You are the plot. Don't spoil yourself.",
+    'Five stars. Would be six, but you blinked during the dedication.',
+    'I have underlined your left eyebrow. It seemed important.',
+    'Return yourself by midnight. Late fees are emotional.',
+  ];
+  let pokeIdx = 0;
+  function bookPoke(b) {
+    b.classList.add('wide');
+    setTimeout(() => b.classList.remove('wide'), 1600);
+    if (Math.random() < 0.75) say(b, '📖 <b>The Books:</b> ' + BOOK_POKES[pokeIdx++ % BOOK_POKES.length], 3200);
+    play('tick');
+  }
+  books.forEach((b) => b.addEventListener('click', () => bookPoke(b)));
+
+  // eyes follow the cursor when a book is peeking
+  let ptr = { x: innerWidth / 2, y: innerHeight / 2 }, aimRaf = 0;
+  function aimEyes() {
+    aimRaf = 0;
+    for (const b of books) {
+      if (!b.classList.contains('peek') && !b.classList.contains('wide')) continue;
+      const r = b.getBoundingClientRect();
+      const a = Math.atan2(ptr.y - (r.top + r.height * 0.4), ptr.x - (r.left + r.width / 2));
+      const tx = (Math.cos(a) * 1.6).toFixed(1) + 'px', ty = (Math.sin(a) * 1.6).toFixed(1) + 'px';
+      b.querySelectorAll('.pupil').forEach((p) => { p.style.transform = 'translate(' + tx + ',' + ty + ')'; });
+    }
+  }
+  addEventListener('pointermove', (e) => {
+    ptr = { x: e.clientX, y: e.clientY };
+    if (!aimRaf) aimRaf = requestAnimationFrame(aimEyes);
+  });
+  setInterval(() => {
+    if (document.hidden || !books.length) return;
+    const b = pick(books);
+    b.classList.add('peek');
+    setTimeout(() => b.classList.remove('peek'), 2200);
+    if (Math.random() < 0.22) say(b, '📖 <b>The Books:</b> ' + pick(BOOK_REMARKS), 3000);
+  }, 6500);
+
+  // ═══ a very small audio engine ═══
+  let ac = null, master = null, noiseBuf = null;
+  function ensureAudio() {
+    if (ac) { if (ac.state !== 'running') ac.resume(); return true; }
+    const ua = navigator.userActivation;
+    if (ua && !ua.hasBeenActive) return false;
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    master = ac.createGain(); master.gain.value = 0.78;
+    const comp = ac.createDynamicsCompressor();
+    master.connect(comp); comp.connect(ac.destination);
+    noiseBuf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
+    const d = noiseBuf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return true;
+  }
+  function env(t, a, peak, dur, dest) {
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + a);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    g.connect(dest || master);
+    return g;
+  }
+  function tone(type, f0, f1, t, dur, vol, a = 0.01, dest) {
+    const o = ac.createOscillator();
+    o.type = type;
+    o.frequency.setValueAtTime(f0, t);
+    if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
+    const g = env(t, a, vol, dur, dest);
+    o.connect(g); o.start(t); o.stop(t + dur + 0.05);
+    return o;
+  }
+  function noise(t, dur, vol, type, f0, f1, q = 1, a = 0.005, dest) {
+    const s = ac.createBufferSource();
+    s.buffer = noiseBuf;
+    s.playbackRate.value = 0.9 + Math.random() * 0.2;
+    const f = ac.createBiquadFilter();
+    f.type = type; f.Q.value = q;
+    f.frequency.setValueAtTime(f0, t);
+    if (f1 && f1 !== f0) f.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t + dur);
+    const g = env(t, a, vol, dur, dest);
+    s.connect(f); f.connect(g);
+    s.start(t, Math.random() * 1.2); s.stop(t + dur + 0.05);
+    return f;
+  }
+  function vibrato(o, t, rate, depth, dur) {
+    const l = ac.createOscillator(), lg = ac.createGain();
+    l.frequency.value = rate; lg.gain.value = depth;
+    l.connect(lg); lg.connect(o.frequency);
+    l.start(t); l.stop(t + dur + 0.05);
+  }
+
+  const SYN = {
+    overture(t) {
+      [392, 494, 587, 784].forEach((f, i) => {
+        const s = t + i * 0.14;
+        tone('square', f, f, s, i === 3 ? 0.62 : 0.16, 0.075, 0.008);
+        tone('triangle', f / 2, f / 2, s, i === 3 ? 0.62 : 0.16, 0.05, 0.01);
+      });
+      noise(t + 0.55, 0.25, 0.1, 'lowpass', 1400, 300, 2);
+    },
+    sting(t) {
+      tone('sawtooth', 220, 170, t, 0.55, 0.11, 0.012);
+      tone('sawtooth', 174, 128, t + 0.05, 0.75, 0.09, 0.012);
+      tone('sine', 82, 38, t, 0.8, 0.5, 0.004);
+      noise(t, 0.32, 0.18, 'highpass', 2200, 700, 1);
+    },
+    fanfare(t) {
+      [523, 659, 784, 1047].forEach((f, i) => {
+        const s = t + i * 0.12;
+        tone('triangle', f, f, s, i === 3 ? 0.9 : 0.18, 0.14, 0.01);
+        tone('square', f * 2, f * 2, s, i === 3 ? 0.5 : 0.1, 0.03, 0.006);
+      });
+      noise(t + 0.42, 0.4, 0.1, 'highpass', 2600, 5200, 0.7, 0.05);
+    },
+    compliment(t) {
+      [880, 1175, 1568].forEach((f, i) => tone('sine', f, f * 0.995, t + i * 0.075, 0.7 - i * 0.08, 0.16, 0.004));
+      noise(t + 0.16, 0.22, 0.06, 'highpass', 4200, 6200, 0.6, 0.02);
+    },
+    sincerity(t) {
+      [392, 494, 587].forEach((f, i) => {
+        const o = tone('sine', f, f, t + i * 0.04, 1.2, 0.12, 0.05);
+        vibrato(o, t, 4.5, 2, 1.2);
+      });
+      tone('sine', 196, 196, t, 1.1, 0.1, 0.08);
+    },
+    hug(t) {
+      const o = tone('sine', 300, 140, t, 0.34, 0.35, 0.006);
+      vibrato(o, t, 18, 22, 0.34);
+      [261, 329, 392].forEach((f, i) => tone('triangle', f, f, t + 0.18 + i * 0.04, 0.7, 0.09, 0.03));
+      noise(t, 0.2, 0.16, 'lowpass', 900, 300, 3);
+    },
+    chalk(t) {
+      for (let i = 0; i < 3; i++) {
+        noise(t + i * 0.12, 0.09, 0.3, 'bandpass', 3200 + i * 400, 2400, 4, 0.002);
+        noise(t + i * 0.12 + 0.03, 0.06, 0.14, 'highpass', 5200, 4200, 1, 0.002);
+      }
+    },
+    sigh(t) {
+      noise(t, 1.35, 0.32, 'lowpass', 1500, 220, 1.4, 0.18);
+      const o = tone('sine', 240, 112, t + 0.05, 1.2, 0.13, 0.14);
+      vibrato(o, t + 0.1, 5, 7, 1.1);
+      noise(t + 1.1, 0.3, 0.08, 'bandpass', 700, 380, 2, 0.05);
+    },
+    box(t) {
+      const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 760; f.Q.value = 7; f.connect(master);
+      const o = ac.createOscillator(); o.type = 'sawtooth';
+      for (let i = 0; i < 14; i++) o.frequency.setValueAtTime(90 + Math.sin(i * 0.9) * 26 + Math.random() * 12, t + i * 0.045);
+      const g = env(t, 0.04, 0.3, 0.66, f);
+      o.connect(g); o.start(t); o.stop(t + 0.72);
+      tone('triangle', 180, 132, t + 0.52, 0.26, 0.35, 0.003);
+      noise(t + 0.52, 0.1, 0.2, 'lowpass', 600, 180, 2, 0.002);
+    },
+    rustle(t) {
+      for (let i = 0; i < 5; i++) {
+        const s = t + i * 0.055 + Math.random() * 0.015;
+        noise(s, 0.07, 0.28, 'highpass', 2800, 5400, 0.7, 0.003);
+        noise(s, 0.05, 0.12, 'bandpass', 1100, 1800, 2, 0.002);
+      }
+    },
+    shush(t) {
+      noise(t, 1.35, 0.42, 'bandpass', 3900, 2500, 1.5, 0.18);
+      noise(t, 1.3, 0.15, 'highpass', 5200, 5200, 0.6, 0.2);
+    },
+    thump(t) {
+      tone('sine', 132, 40, t, 0.46, 0.8, 0.003);
+      noise(t, 0.12, 0.4, 'lowpass', 520, 120, 1, 0.002);
+      noise(t + 0.04, 0.24, 0.12, 'bandpass', 320, 210, 3);
+    },
+    tick(t) { noise(t, 0.035, 0.22, 'highpass', 2400, 1800, 1, 0.002); },
+    ding(t) { tone('sine', 1320, 1320, t, 0.55, 0.16, 0.004); },
+  };
+
+  // Every cue starts on the act's own context, a hair in the future.
+  function play(id) { if (ensureAudio()) SYN[id](ac.currentTime + 0.01); }
+
+  // ═══ the pads ═══
+  const PADS = [
+    { id: 'overture', who: 'caine', key: '1', em: '🎩', name: 'Overture', cap: 'Caine announces the book with an entire orchestra he is also in.', color: '#ffd9df',
+      lines: ['AHEM. Chapter One: a visitor! The room has been waiting. It has also been READING.',
+        'Drama! Suspense! A bookmark! All my favorite genres!'] },
+    { id: 'sting', who: 'caine', key: '2', em: '🎻', name: 'Dramatic Sting', cap: 'The plot drops. Something in the shelves says "ooh".', color: '#ffd9df',
+      lines: ['DUN DUN DUNNNN. ...I have always wanted to say that in a library.',
+        'The strings are real! The violinist is a book! Do not ask which one!'] },
+    { id: 'fanfare', who: 'caine', key: '3', em: '🎺', name: 'Exit Fanfare', cap: 'A fanfare for a door that is definitely, probably painted on.', color: '#ffe8a8',
+      lines: ['A fanfare! For exits! I painted it myself. The fanfare, not the door. Also the door.',
+        'Ta-da! A musical door! It still does not open! Yet!'] },
+
+    { id: 'compliment', who: 'jax', key: 'Q', em: '💐', name: 'Forced Compliment', cap: 'The curse makes Jax say something genuinely lovely. He is furious.', color: '#e6d4ff',
+      lines: ['You have excellent taste in soundboards. Ugh. The curse made me mean that nicely.',
+        'That was a great button press. Economical. Confident. I hate this so much.'] },
+    { id: 'sincerity', who: 'jax', key: 'W', em: '💖', name: 'Sincerity Surge', cap: 'A warm feeling escapes Jax. He tries to catch it.', color: '#ffd0e6',
+      lines: ["I'm glad you're here. I'm going to stand very still until that feeling passes.",
+        'You make this room better. There. It is out. Nobody look at me.'] },
+    { id: 'hug', who: 'jax', key: 'E', em: '🫂', name: 'Mandatory Hug', cap: 'An invisible hug, enforced by magical niceness.', color: '#ffe1ef',
+      lines: ["Group hug. No, I'm not crying. The library is humid.",
+        'I would like everyone to know I am being held here against my will. Lovingly.'] },
+
+    { id: 'chalk', who: 'mime', key: 'A', em: '✏️', name: 'Invisible Chalk', cap: 'The Mime draws a door in the air. It is also invisible.', color: '#d7ecff',
+      lines: ['*draws a door with invisible chalk. The door is invisible too. He bows anyway.*',
+        '*writes your name on an invisible bookmark. It looks great. Trust him.*'] },
+    { id: 'sigh', who: 'mime', key: 'S', em: '👻', name: 'Mildly Haunted Sigh', cap: 'A sigh with a very small echo. Only a little haunted.', color: '#e7e0ff',
+      lines: ['*sighs. The haunting is a 2 out of 10. He apologizes to the room.*',
+        '*mimes being a ghost. Only his left sleeve commits to it.*'] },
+    { id: 'box', who: 'mime', key: 'D', em: '📦', name: 'Invisible Box', cap: 'He opens an invisible box. Something politely leaves it.', color: '#cfe7ff',
+      lines: ['*mimes opening a box. Something inside mimes being released. It is only a little haunted.*',
+        '*packs the silence into an invisible box, labels it FRAGILE, and hands it to the shelves.*'] },
+
+    { id: 'rustle', who: 'books', key: 'Z', em: '📄', name: 'Page Rustle', cap: 'A page turns by itself. It is reading ahead. Rude.', color: '#fff3c9',
+      lines: ['A page turns by itself. It is reading ahead. Rude.',
+        'New paragraph. Same visitor. Better posture than last time.'] },
+    { id: 'shush', who: 'books', key: 'X', em: '🤫', name: 'Librarian Shush', cap: 'The quietest room in the circus shushes itself.', color: '#e2e9ff',
+      lines: ['SHHHH. You are in a library. The library is in you. Keep it down in there.',
+        'Inside voices. Inside sound effects. Inside everything.'] },
+    { id: 'thump', who: 'books', key: 'C', em: '📚', name: 'Heavy Bookmark', cap: 'A heavy book closes with authority. A bookmark is promoted.', color: '#ffd9b8',
+      lines: ['A heavy book closes with authority. Somewhere, a bookmark is promoted.',
+        'That was the dictionary. It had a word for what you just did. Several, actually.'] },
+  ];
+  const byId = (id) => PADS.find((p) => p.id === id);
+  const WHO = { caine: '🎩 <b>Caine:</b> ', jax: '🐰 <b>Jax:</b> ', mime: '👻 <b>The Mime:</b> ', books: '📚 <b>The Books:</b> ' };
+  const WHO_SHORT = { caine: 'Caine', jax: 'Jax', mime: 'the Mime', books: 'the Books' };
+  const GROUPS = [
+    { who: 'caine', label: 'Caine', role: 'Ringmaster · head librarian · entire orchestra', accent: '#ff9aa8' },
+    { who: 'jax', label: 'Jax', role: 'Cursed to be nice · absolutely furious about it', accent: '#c9a7ff' },
+    { who: 'mime', label: 'The Mildly Haunted Mime', role: 'Guest NPC · haunt level: mild', accent: '#a9d6ff' },
+    { who: 'books', label: 'The Books', role: 'They are reading you · please hold still', accent: '#ffd34d' },
+  ];
+
+  const board = $('#board'), padEls = {};
+  GROUPS.forEach((g) => {
+    const card = document.createElement('section');
+    card.className = 'group';
+    card.style.setProperty('--accent', g.accent);
+    card.innerHTML = '<h3>' + g.label + '</h3><p class="role">' + g.role + '</p><div class="pads"></div>';
+    const pads = card.querySelector('.pads');
+    PADS.filter((p) => p.who === g.who).forEach((p) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pad';
+      b.style.setProperty('--pc', p.color);
+      b.setAttribute('aria-label', p.name + '. ' + p.cap + ' Press ' + p.key + '.');
+      b.innerHTML = '<kbd>' + p.key + '</kbd><span class="em">' + p.em + '</span><span class="name">' + p.name + '</span><span class="cap">' + p.cap + '</span>';
+      b.addEventListener('click', () => trigger(p.id));
+      padEls[p.id] = b;
+      pads.appendChild(b);
+    });
+    board.appendChild(card);
+  });
+
+  // ═══ story pages ═══
+  const PAGES = [
+    {
+      title: 'Chapter One: A Reader Arrives',
+      note: 'Cue the arrival. The room is already reading.',
+      book: 'The visitor entered quietly, then pressed the loudest button.',
+      cues: ['overture', 'rustle', 'chalk', 'compliment'],
+      done: 'The book clears its throat. “Chapter One: the visitor entered quietly, then pressed the loudest button in the room. We have notes.”',
+    },
+    {
+      title: 'Chapter Two: The Plot Reads You',
+      note: 'The plot thickens. Politely.',
+      book: 'Jax has been nice for a whole chapter. The margins are concerned.',
+      cues: ['shush', 'sigh', 'sting', 'sincerity'],
+      done: '“Chapter Two: the visitor wanted to leave. The book wanted a sequel. Something small and kind grew in the margins. The book underlined it twice.”',
+    },
+    {
+      title: 'Chapter Three: The Escape',
+      note: 'One more page. The door is listening.',
+      book: 'The door was painted on. Then it was read out loud.',
+      cues: ['box', 'fanfare', 'hug', 'rustle'],
+      done: '“Chapter Three: the door was painted on. The door was read out loud. The door, being a reasonable door, opened.”',
+    },
+  ];
+
+  let page = 0, cue = 0, escaped = false, turning = false, slips = 0, startedAt = 0, recorded = false;
+  let nice = 8, starred = false, jaxHalf = false, haunt = 12;
+
+  function addLog(who, text) {
+    const li = document.createElement('li');
+    if (who === 'narr') { li.className = 'narr'; li.innerHTML = text; }
+    else li.innerHTML = WHO[who] + text;
+    logEl.appendChild(li);
+    while (logEl.children.length > 46) logEl.removeChild(logEl.firstChild);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function setHint(text) { $('#cueHint').textContent = text; }
+
+  function pop(el, cls, ms) {
+    el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+    clearTimeout(el._popTimer);
+    el._popTimer = setTimeout(() => el.classList.remove(cls), ms);
+  }
+
+  function fx(anchor, emoji, n) {
+    const sr = scene.getBoundingClientRect(), r = anchor.getBoundingClientRect();
+    for (let i = 0; i < (n || 3); i++) {
+      const s = document.createElement('span');
+      s.className = 'fx';
+      s.textContent = emoji;
+      s.style.left = (r.left - sr.left + r.width / 2 + (Math.random() * 40 - 20)) + 'px';
+      s.style.top = (r.top - sr.top + Math.random() * r.height * 0.55) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 64 - 32) + 'px');
+      s.style.setProperty('--r', (Math.random() * 44 - 22) + 'deg');
+      s.style.animationDelay = (i * 0.08) + 's';
+      scene.appendChild(s);
+      setTimeout(() => s.remove(), 1500);
+    }
+  }
+
+  function speak(who, text) {
+    addLog(who, text);
+    if (who === 'caine') {
+      caine.talk(text, 4200);
+      pop(caineEl, 'tada', 700);
+    } else if (who === 'jax') {
+      say(jaxEl, WHO.jax + text, 3800);
+      pop(jaxEl, 'hop', 460);
+    } else if (who === 'mime') {
+      say(mimeEl, WHO.mime + text, 4000);
+      pop(mimeEl, 'wobble', 700);
+    } else {
+      const b = pick(books);
+      b.classList.add('peek', 'wide');
+      setTimeout(() => b.classList.remove('peek', 'wide'), 2400);
+      say(b, WHO.books + text, 3400);
+    }
+  }
+
+  function updateMeters() {
+    $('#niceBar').style.width = nice + '%';
+    $('#nicePct').textContent = nice + '%' + (nice >= 100 ? ' (terminal)' : '');
+    $('#haunt').textContent = haunt + '% (mild)';
+    $('#slips').textContent = slips;
+    $('#pageNum').textContent = escaped ? PAGES.length : page + 1;
+  }
+
+  function jaxNice(by) {
+    if (nice >= 100) return;
+    nice = Math.min(100, nice + (by || 16));
+    updateMeters();
+    if (nice >= 50 && !jaxHalf) {
+      jaxHalf = true;
+      setTimeout(() => speak('jax', 'Something is happening. I just complimented a chair. The curse is halfway through my whole personality.'), 900);
+    }
+    if (nice >= 100 && !starred) {
+      starred = true;
+      setTimeout(() => {
+        if (!starred) return;
+        play('sincerity');
+        fx(jaxEl, '⭐', 5);
+        speak('mime', '*pins a gold star to Jax. It is not invisible. It is extremely gold.*');
+        speak('jax', '...This is the nicest thing that has ever happened to me. I need to lie down inside a book.');
+        const r = jaxEl.getBoundingClientRect();
+        confetti(r.left + r.width / 2, r.top, 50, 0.8);
+      }, 600);
+    }
+  }
+
+  function mimeHaunt() {
+    haunt = Math.max(6, Math.min(19, haunt + (Math.random() < 0.5 ? -1 : 1) * Math.ceil(Math.random() * 2)));
+    updateMeters();
+  }
+
+  function react(p) {
+    if (p.who === 'caine') {
+      fx(caineEl, p.id === 'fanfare' ? '🎺' : p.id === 'sting' ? '🎻' : '🎵', 3);
+      if (p.id === 'fanfare') pop(dorEl, 'pulse', 700);
+      if (p.id === 'sting') { scene.classList.add('shake'); setTimeout(() => scene.classList.remove('shake'), 380); books.forEach((b) => b.classList.add('wide')); setTimeout(() => books.forEach((b) => b.classList.remove('wide')), 900); }
+    } else if (p.who === 'jax') {
+      fx(jaxEl, p.id === 'hug' ? '🫂' : '💖', 3);
+      jaxNice(p.id === 'hug' ? 20 : 16);
+    } else if (p.who === 'mime') {
+      fx(mimeEl, p.id === 'box' ? '📦' : p.id === 'chalk' ? '✏️' : '👻', 2);
+      mimeHaunt();
+    } else {
+      const pool = books.slice().sort(() => Math.random() - 0.5).slice(0, 6);
+      pool.forEach((b, i) => setTimeout(() => {
+        b.classList.add(p.id === 'shush' ? 'wide' : 'peek');
+        setTimeout(() => b.classList.remove('wide', 'peek'), 1300);
+      }, i * 35));
+      if (p.id === 'thump') { scene.classList.add('shake'); setTimeout(() => scene.classList.remove('shake'), 380); }
+      if (p.id === 'rustle') pool.slice(0, 4).forEach((b) => { b.classList.add('flip'); setTimeout(() => b.classList.remove('flip'), 500); });
+    }
+  }
+
+  function render() {
+    const p = PAGES[Math.min(page, PAGES.length - 1)];
+    const allDone = cue >= p.cues.length;
+    $('#cueTitle').textContent = escaped ? 'The End (read aloud)' : p.title;
+    $('#cueNote').textContent = escaped
+      ? 'The book has finished reading you. It gave you four stars and a lingering sense of being overdue.'
+      : p.note;
+    $('#cueProg').textContent = escaped ? 'Escaped' : 'Cue ' + (allDone ? p.cues.length : cue + 1) + ' of ' + p.cues.length;
+
+    const ol = $('#cues');
+    ol.innerHTML = '';
+    p.cues.forEach((id, i) => {
+      const pad = byId(id);
+      const done = escaped || i < cue;
+      const next = !escaped && !allDone && i === cue;
+      const li = document.createElement('li');
+      li.className = done ? 'done' : next ? 'next' : '';
+      li.innerHTML = '<span class="n">' + (done ? '✓' : i + 1) + '</span>' +
+        '<span class="who">' + WHO_SHORT[pad.who] + '</span>' + pad.name + ' <span class="k">' + pad.key + '</span>';
+      li.setAttribute('aria-label', (done ? 'Done: ' : next ? 'Next: ' : 'Later: ') + pad.name + ', ' + WHO_SHORT[pad.who] + '.');
+      ol.appendChild(li);
+    });
+
+    PADS.forEach((pad) => {
+      padEls[pad.id].classList.toggle('next', !escaped && !allDone && pad.id === p.cues[cue]);
+    });
+
+    $('#bookChapter').textContent = escaped ? 'THE END?' : p.title;
+    $('#bookLine').textContent = escaped ? 'Please return yourself by midnight.' : p.book;
+    $('#bookNum').textContent = escaped ? '↩' : 'p. ' + (page + 1);
+
+    if (!escaped && !allDone) {
+      const nextPad = byId(p.cues[cue]);
+      setHint('Next cue: ' + nextPad.name + ' — ' + WHO_SHORT[nextPad.who] + ', key ' + nextPad.key + '.');
+    } else if (!escaped) {
+      setHint('Page complete. The book is turning it…');
+    }
+    updateMeters();
+  }
+
+  function pageComplete() {
+    const p = PAGES[page];
+    const bk = $('#bigbook');
+    bk.classList.remove('turn'); void bk.offsetWidth; bk.classList.add('turn');
+    play('rustle');
+    addLog('books', p.done);
+    setHint('The page turns…');
+    setTimeout(() => {
+      page++;
+      cue = 0;
+      turning = false;
+      if (page >= PAGES.length) { escape(); return; }
+      render();
+      addLog('caine', pick([
+        'PAGE ' + (page + 1) + '! Keep reading! Or performing. In here they are the same job.',
+        'The plot is thickening! Somebody fetch a sturdier bookmark!',
+      ]));
+    }, 720);
+  }
+
+  function escape() {
+    escaped = true;
+    turning = false;
+    dorEl.classList.add('open');
+    scene.classList.add('escaped');
+    $('#doorSign').textContent = 'EXIT (OPEN)';
+    $('#door .paint').textContent = '(read aloud)';
+    const secs = startedAt ? Math.max(1, Math.round((performance.now() - startedAt) / 1000)) : 60;
+    if (!recorded) {
+      recorded = true;
+      if (T.records) {
+        T.records.count('tadc-readingroom-v1', 'escapes');
+        T.records.best('tadc-readingroom-v1', 'best', secs, 'min');
+      }
+    }
+    if (ensureAudio()) { SYN.fanfare(ac.currentTime); SYN.rustle(ac.currentTime + 0.9); }
+    const r = scene.getBoundingClientRect();
+    confetti(r.left + r.width / 2, r.top + r.height * 0.35, 120, 1.2);
+    addLog('books', '“The End.” The book closes gently, then immediately opens to the acknowledgements, which are about you.');
+    speak('caine', "YOU'VE ESCAPED! By which I mean you were READ! And released! Do come back — we have sequels!");
+    setTimeout(() => speak('jax', '...That was a good story. About you. I mean that. The curse is wearing off and I hate it.'), 1100);
+    setTimeout(() => speak('mime', '*mimes a standing ovation. A small ghost claps out of sync.*'), 2400);
+    render();
+    setHint('Escaped in ' + secs + ' second' + (secs === 1 ? '' : 's') + ' with ' + slips + ' slip' + (slips === 1 ? '' : 's') + '. Press any pad to keep the room noisy.');
+    $('#again').hidden = false;
+  }
+
+  function trigger(id) {
+    const p = byId(id);
+    if (!p) return;
+    play(id);
+    pop(padEls[id], 'hit', 190);
+    react(p);
+    speak(p.who, pick(p.lines));
+    if (escaped || turning) return;
+    const current = PAGES[page];
+    const want = current.cues[cue];
+    if (id === want) {
+      if (!startedAt) startedAt = performance.now();
+      cue++;
+      if (cue >= current.cues.length) {
+        render();
+        turning = true;
+        pageComplete();
+      } else {
+        render();
+      }
+    } else {
+      slips++;
+      updateMeters();
+      const next = byId(want);
+      setHint('The book is not on that page yet. Next cue: ' + next.name + ' (' + WHO_SHORT[next.who] + ', key ' + next.key + ').');
+    }
+  }
+
+  // ═══ side interactions ═══
+  const JAX_POKES = [
+    "I'm being nice. It's a curse. Literally. There's a whole magical clause about it.",
+    'You want a compliment? Fine. Your reading posture is excellent. I am SO sorry.',
+    'I tried to roll my eyes and they did a little friendly blink instead. Send help. Or a card.',
+    "Don't tell the books I like it here. They'll put it in the sequel.",
+  ];
+  const MIME_POKES = [
+    '*mimes reading a book that is also miming reading him. He looks mildly haunted about it.*',
+    '*offers you an invisible chair. It is very comfortable. It is also slightly haunted.*',
+    '*mimes a ghost. Then mimes apologizing to the ghost. The ghost accepts.*',
+    '*holds up a card that says 12% HAUNTED. The card floats a little.*',
+  ];
+  const CAINE_POKES = [
+    'Welcome to the Reading Room! The books read YOU here! It is only fair. They have been waiting AGES!',
+    'Shh! This is a library! I can only be TWICE as loud as usual!',
+    'The Mime is a guest! He is only a LITTLE haunted! We checked! With a thermometer!',
+    'Jax is being nice tonight! Do not tell him. He will fight it. He is already fighting it.',
+  ];
+  let jp = 0, mp = 0, cp = 0;
+
+  jaxEl.addEventListener('click', () => {
+    fx(jaxEl, '💖', 2);
+    jaxNice(8);
+    speak('jax', JAX_POKES[jp++ % JAX_POKES.length]);
+  });
+  mimeEl.addEventListener('click', () => {
+    fx(mimeEl, '👻', 2);
+    mimeHaunt();
+    speak('mime', MIME_POKES[mp++ % MIME_POKES.length]);
+  });
+  caineEl.addEventListener('click', () => {
+    caine.talk(CAINE_POKES[cp++ % CAINE_POKES.length], 4200);
+    fx(caineEl, '🎩', 2);
+  });
+  dorEl.addEventListener('click', () => {
+    pop(dorEl, 'pulse', 700);
+    play('box');
+    addLog('narr', escaped
+      ? 'The door is open. It is being extremely smug about it.'
+      : 'The door is painted on. Caine is very proud of the brushwork. It does not budge.');
+  });
+
+  $('#hint').addEventListener('click', () => {
+    if (escaped) { speak('mime', '*mimes a door already open. Then mimes taking a bow. The bow is only a little haunted.*'); return; }
+    if (turning) { speak('mime', '*mimes turning a page. Then mimes waiting. He is very good at waiting.*'); return; }
+    const p = PAGES[page], pad = byId(p.cues[cue]);
+    speak('mime', '*mimes pressing the ' + pad.name + ' pad (' + pad.key + '). Then points at you. Then at the pad. Then at the door. Encouraging.*');
+    setHint('The Mime suggests: ' + pad.name + ' (' + WHO_SHORT[pad.who] + ', key ' + pad.key + ').');
+  });
+
+  $('#again').addEventListener('click', reset);
+
+  function opening() {
+    addLog('narr', 'The Reading Room. Every book on every shelf has its eyes on you. The door says EXIT. The door also says <i>(painted on)</i> in small letters.');
+    addLog('caine', 'WELCOME to the Reading Room! Tonight the books read YOU! Out loud! With SOUND EFFECTS!');
+    addLog('jax', "I have been cursed to be nice for the whole episode. It's fine. It's FINE. You look... nice. Ugh.");
+    addLog('mime', '*waves. Only a little haunted.*');
+    addLog('books', 'Please hold still. We are only on page one of you.');
+    setTimeout(() => caine.talk('WELCOME to the Reading Room! Tonight the books read YOU! Perform the page cues and the door might listen!', 5200), 500);
+  }
+
+  function reset() {
+    page = 0; cue = 0; escaped = false; turning = false; slips = 0; startedAt = 0; recorded = false;
+    nice = 8; starred = false; jaxHalf = false; haunt = 12;
+    dorEl.classList.remove('open', 'pulse');
+    scene.classList.remove('escaped');
+    $('#doorSign').textContent = 'EXIT';
+    $('#door .paint').textContent = '(painted on)';
+    logEl.innerHTML = '';
+    $('#again').hidden = true;
+    render();
+    opening();
+    setHint('A fresh reading. Press the first glowing cue.');
+    play('ding');
+    scrollTo(0, 0);
+  }
+
+  addEventListener('keydown', (e) => {
+    if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    const k = e.key.length === 1 ? e.key.toUpperCase() : e.key;
+    const pad = PADS.find((p) => p.key === k);
+    if (pad) { e.preventDefault(); trigger(pad.id); }
+  });
+
+  render();
+  opening();
+})();
+</script>
+</body>
+</html>

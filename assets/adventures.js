@@ -57,5 +57,7 @@ window.CIRCUS_ADVENTURES = [
   {"num": "32", "href": "acts/32-kingers-pillow-fort/index.html", "icon": "🏰", "title": "Kinger's Pillow Fort Stacker", "category": "Play", "blurb": "Drop swinging pillows, chickens and teacups to build Kinger the tallest, coziest fort in the void."},
   { num: '33', href: 'acts/33-gangles-understudy-audition/index.html', icon: '🎭', title: "Gangle's Understudy Audition", category: 'Stories',
     blurb: "Read eight monologues and call the mask each one wants: comedy, tragedy, or both at once. Gangle directs, and nobody is graded." },
+  { num: '34', href: 'acts/34-escape-from-the-reading-room/index.html', icon: '📖', title: 'Escape from the Reading Room', category: 'Create',
+    blurb: "Episode 1! The books are reading YOU aloud. Perform the page cues, survive Jax's forced niceness, and politely escape the quietest room in the circus." },
   { num: '??', href: '#', icon: '🎁', title: 'Coming Soon!', blurb: 'A brand-new adventure is always being rigged. The tent always has room.', soon: true },
 ];
