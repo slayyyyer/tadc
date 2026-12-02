@@ -34,6 +34,7 @@
     { num: '32', key: 'tadc-pillowfort-best', show: (v) => (num(v) ? `Tallest fort: ${num(v).toFixed(1)} m` : null) },
     { num: '33', key: 'tadc-audition-v1', show: (v) => (num(v && v.shows) ? `${fmt(v.shows)} audition${num(v.shows) === 1 ? '' : 's'} · best: ${fmt(Math.min(16, num(v.best)))} / 16 hearts` : null) },
     { num: '34', key: 'tadc-readingroom-v1', show: (v) => (num(v && v.escapes) ? `${fmt(v.escapes)} escape${num(v.escapes) === 1 ? '' : 's'}${v.best != null ? ` · best: ${fmt(v.best)}s` : ''}` : null) },
+    { num: '35', key: 'tadc-sugarbureau-v1', show: (v) => (num(v && v.filed) ? `${fmt(v.filed)} Sugar Return${num(v.filed) === 1 ? '' : 's'} filed${v.top != null ? ` · top score: ${fmt(Math.min(100, num(v.top)))} / 100` : ''}${v.best != null ? ` · fewest moves: ${fmt(v.best)}` : ''}` : null) },
     { num: '21', key: 'tadc-wordsnack-v1', show: (v) => (v && v.played ? `${fmt(v.wins)}/${fmt(v.played)} solved · streak ${fmt(v.streak)} · best streak ${fmt(v.bestStreak)}` : null) },
   ];
   function stageName(care) {
@@ -80,6 +81,7 @@
     ['🎨', 'Approved Sample', 'Match all six colors', (s) => num(s.raw['30'] && s.raw['30'].matched) >= 6],
     ['🌱', 'In Full Bloom', 'Save a garden with 12 fully grown plants', (s) => num(s.raw['31'] && s.raw['31'].best) >= 12],
     ['👏', 'Standing Ovation', 'Score 16 hearts in the understudy audition', (s) => num(s.raw['33'] && s.raw['33'].best) >= 16],
+    ['🔮', 'Proper Title', 'File a Sugar Return without once calling The Oracle a machine', (s) => num(s.raw['35'] && s.raw['35'].polite) >= 1],
   ];
 
   const CSS = `

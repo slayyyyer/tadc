@@ -46,6 +46,7 @@
     '32': 5,  // Pillow Fort
     '33': 6,  // Understudy Audition
     '34': 6,  // Escape from the Reading Room soundboard
+    '35': 10, // Infinite Sugar Bureau text adventure
   };
   const DEFAULT_MINUTES = 5;
 

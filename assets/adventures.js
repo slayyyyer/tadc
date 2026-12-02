@@ -59,5 +59,7 @@ window.CIRCUS_ADVENTURES = [
     blurb: "Read eight monologues and call the mask each one wants: comedy, tragedy, or both at once. Gangle directs, and nobody is graded." },
   { num: '34', href: 'acts/34-escape-from-the-reading-room/index.html', icon: '📖', title: 'Escape from the Reading Room', category: 'Create',
     blurb: "Episode 1! The books are reading YOU aloud. Perform the page cues, survive Jax's forced niceness, and politely escape the quietest room in the circus." },
+  { num: '35', href: 'acts/35-infinite-sugar-bureau/index.html', icon: '🍬', title: 'Return of the Infinite Sugar Bureau', category: 'Stories',
+    blurb: "Episode 2! A text adventure in a candy-coated tax office. Unstick the filing cabinets, pay The Oracle (NOT a gumball machine), and catch Kinger while he's alarmingly brilliant." },
   { num: '??', href: '#', icon: '🎁', title: 'Coming Soon!', blurb: 'A brand-new adventure is always being rigged. The tent always has room.', soon: true },
 ];
