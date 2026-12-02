@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Return of the Infinite Sugar Bureau</title>
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Fredoka:wght@500;600;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="ep">Episode 2 · a text adventure</span>
+  <h1>Return of the Infinite Sugar Bureau</h1>
+  <p class="sub">It's <i>return</i> season at the candy-coated tax office. Help Ragatha file the circus's Sugar Return. Type commands like <b>look</b>, <b>take number</b>, <b>go north</b> or <b>talk to the oracle</b>. Stuck? Type <b>hint</b>.</p>
+</header>
+
+<div class="layout">
+  <div class="main">
+    <section id="stage" data-room="lobby" aria-labelledby="roomName">
+      <h2 class="plaque" id="roomName">The Waiting Lobby</h2>
+      <div class="props" id="props" aria-hidden="true"></div>
+      <div class="genius-rain" aria-hidden="true"></div>
+      <div class="actor" id="ragatha" title="Ragatha (that's you)"></div>
+      <div class="actor npc" id="oracle" title="The Oracle. Not a gumball machine." hidden></div>
+      <div class="actor npc" id="kinger" title="Kinger" hidden></div>
+      <div class="actor npc" id="caine" title="Caine, Commissioner of Sugar" hidden></div>
+    </section>
+
+    <section class="tape" aria-label="The adventure">
+      <div id="log" role="log" aria-live="polite" aria-label="Adventure transcript"></div>
+      <form id="inputRow" autocomplete="off">
+        <label for="cmd" class="prompt">&gt;</label>
+        <input id="cmd" name="cmd" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="send"
+          aria-label="Command" placeholder="what does Ragatha do?">
+        <button type="submit" class="file">File ↵</button>
+      </form>
+    </section>
+    <div id="chips" role="group" aria-label="Quick commands"></div>
+  </div>
+
+  <aside class="side">
+    <section class="formcard" aria-labelledby="formTitle">
+      <h2 id="formTitle">Form SR-∞</h2>
+      <p class="formsub">Circus Sugar Return · page 1 of ∞</p>
+      <ul id="checklist"></ul>
+      <div class="stamp" id="stamp" aria-hidden="true">APPROVED</div>
+    </section>
+    <div class="meters" aria-label="Status">
+      <span class="pill">⭐ Score <b id="score">0</b><span class="of">/100</span></span>
+      <span class="pill">🚶 Moves <b id="moves">0</b></span>
+      <span class="pill">🔮 Oracle grievances <b id="grievances">0</b></span>
+      <span class="pill brain" id="brainPill">🧠 Kinger <span class="bar" aria-hidden="true"><i id="brainBar"></i></span><b id="brain">his usual self</b></span>
+    </div>
+  </aside>
+</div>
+
+<a class="btn blue" id="back" href="../../index.html">← back to the Big Top</a>
+<footer>Fan-made adventure. All dialogue and art are original; sounds are synthesized on the spot. No sugar was actually taxed. The Oracle would like it noted that she is not a gumball machine.</footer>
+</div>
+
+<script src="../../assets/cast.js"></script>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
