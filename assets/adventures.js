@@ -61,5 +61,7 @@ window.CIRCUS_ADVENTURES = [
     blurb: "Episode 1! The books are reading YOU aloud. Perform the page cues, survive Jax's forced niceness, and politely escape the quietest room in the circus." },
   { num: '35', href: 'acts/35-infinite-sugar-bureau/index.html', icon: '🍬', title: 'Return of the Infinite Sugar Bureau', category: 'Stories',
     blurb: "Episode 2! A text adventure in a candy-coated tax office. Unstick the filing cabinets, pay The Oracle (NOT a gumball machine), and catch Kinger while he's alarmingly brilliant." },
+  { num: '36', href: 'acts/36-cable-jungle/index.html', icon: '🔌', title: 'Cable Jungle: Gloriously Sticky Edition', category: 'Create',
+    blurb: "Episode 3! Plant a jungle of tangled extension cords, collect its doorknobs for the Duke of Doorknobs, and get one honest complaint out of Ragatha." },
   { num: '??', href: '#', icon: '🎁', title: 'Coming Soon!', blurb: 'A brand-new adventure is always being rigged. The tent always has room.', soon: true },
 ];

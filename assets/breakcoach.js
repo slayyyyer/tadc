@@ -47,6 +47,7 @@
     '33': 6,  // Understudy Audition
     '34': 6,  // Escape from the Reading Room soundboard
     '35': 10, // Infinite Sugar Bureau text adventure
+    '36': 6,  // Cable Jungle generative art toy
   };
   const DEFAULT_MINUTES = 5;
 
