@@ -33,8 +33,11 @@
     drips: [], lastDrip: 0, dust: [], tallied: new Set(),
   };
 
-  // A returning visitor keeps the sticky jungle they earned: the ledger remembers the complaint.
-  state.honest = Number((records.read(LEDGER) || {}).honest) >= 1;
+  // A returning visitor keeps the sticky jungle they earned: the ledger remembers the complaint, and how far it
+  // got, so asking again picks up after the honest line instead of replaying a deflection she already got past.
+  const saved = records.read(LEDGER) || {};
+  state.honest = Number(saved.honest) >= 1;
+  state.presses = Math.max(Number(saved.asked) || 0, state.honest ? J.RAGATHA_DEFLECTIONS.length + 1 : 0);
 
   // ── the guest NPC ──
   const DUKE_SVG = `
@@ -235,6 +238,7 @@
   function complain() {
     const step = J.complaintStep(state.presses);
     state.presses = step.presses;
+    records.best(LEDGER, 'asked', state.presses);
     $('#honestyLine').textContent = `“${step.line}”`;
     $('#honestyLine').classList.toggle('ok', step.honest);
     paintLadder();
