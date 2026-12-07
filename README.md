@@ -1,7 +1,7 @@
 # The Amazing Digital Circus — Fan Break Room
 
 An unofficial, non-commercial fan project built around *The Amazing Digital Circus*. The Big Top is a
-browser-based break room: a collection of 34 small games, puzzles, and toys starring the show's cast,
+browser-based break room: a collection of 36 small games, puzzles, and toys starring the show's cast,
 plus a local character chat and a tiny language model trained from scratch.
 
 The site is static HTML, CSS, and JavaScript. There is no build step, no package manager, and no
@@ -11,7 +11,7 @@ backend, so the whole thing runs from a folder or any static file host.
 
 ## Overview
 
-- **34 playable acts** across four categories: Play, Unwind, Create, and Stories.
+- **36 playable acts** across four categories: Play, Unwind, Create, and Stories.
 - **A Big Top hub** with animated cast members, a working calliope, confetti, and an EXIT sign that
   is painted on (as it should be).
 - **Adventure board** with search, mood filters, sorting, a "surprise me" button, and a passport
@@ -74,6 +74,8 @@ The pages are written to work from `file://` as well, so double-clicking `index.
 | 32 | [Kinger's Pillow Fort Stacker](acts/32-kingers-pillow-fort/index.html) | Play |
 | 33 | [Gangle's Understudy Audition](acts/33-gangles-understudy-audition/index.html) | Stories |
 | 34 | [Escape from the Reading Room](acts/34-escape-from-the-reading-room/index.html) | Create |
+| 35 | [Return of the Infinite Sugar Bureau](acts/35-infinite-sugar-bureau/index.html) | Stories |
+| 36 | [Cable Jungle: Gloriously Sticky Edition](acts/36-cable-jungle/index.html) | Create |
 
 The Big Top also includes a few optional extras: a Break timer that recommends acts based on how much
 time you have, a Backstage Bulletin board, a trophy case, and a case file hidden behind the painted

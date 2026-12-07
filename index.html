@@ -172,6 +172,7 @@
   #passport b{color:var(--gold)}
   #passport .bar{display:inline-block;vertical-align:middle;width:120px;height:9px;margin-left:8px;border:2px solid #cbbff0;border-radius:999px;overflow:hidden}
   #passport .bar i{display:block;height:100%;background:var(--gold)}
+  #shelf{margin:4px 0 0;font-weight:700;font-size:13px;color:#cbbff0}
 </style>
 <link rel="stylesheet" href="assets/circus-controls.css">
 <link rel="stylesheet" href="assets/scene-controls.css">
@@ -232,6 +233,7 @@
       <div id="boardMoods" role="group" aria-label="Choose your mood"></div>
       <p id="boardCount" role="status" aria-live="polite"></p>
       <p id="passport"></p>
+      <p id="shelf"></p>
     </div>
     <p id="boardEmpty" hidden>No tickets match that search. Try another word, or reset the filters. Caine insists the fun is still here.</p>
     <div id="posters"></div>
@@ -704,6 +706,19 @@
       const n = real.filter((a) => pp.has(a.href)).length;
       passEl.innerHTML = `🛂 Circus Passport: <b>${n}</b> / ${real.length} stamps<span class="bar"><i style="width:${(n / real.length * 100).toFixed(1)}%"></i></span>` +
         (n === real.length ? ' · 🏆 Every adventure visited!' : '');
+      // The Season ∞ shelf: the two trilogies, with how many parts are stamped.
+      const shelfEl = document.getElementById('shelf');
+      if (shelfEl) {
+        const sagas = new Map();
+        for (const a of real) {
+          if (!a.series) continue;
+          const s = sagas.get(a.series.id) || { name: a.series.name, acts: [] };
+          s.acts.push(a); sagas.set(a.series.id, s);
+        }
+        shelfEl.textContent = '🎬 Season ∞ shelf: ' + [...sagas.values()]
+          .map((s) => `${s.name} ${s.acts.filter((a) => pp.has(a.href)).length}/${s.acts.length}`)
+          .join(' · ');
+      }
       return n;
     }
     new MutationObserver(decorate).observe(postersEl, { childList: true });

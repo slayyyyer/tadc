@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cable Jungle: Gloriously Sticky Edition</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a id="back" class="back" href="../../index.html">← Big Top</a>
+  <span class="act">ACT 36 · THE AMAZING DIGITAL CIRCUS · SEASON ∞</span>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow">Sticky Saga · Episode 3 · a generative art toy</p>
+  <h1>Cable Jungle</h1>
+  <p class="edition">Gloriously Sticky Edition</p>
+  <p class="intro">A jungle of tangled extension cords grew here overnight, and every outlet is watching.
+    Plant a cord in the dark, hand its doorknobs to the Duke, and let Bubble taste the sap.
+    It will not get gloriously sticky until someone is honest.</p>
+
+  <div class="layout">
+    <section class="stagecol" aria-labelledby="stageTitle">
+      <h2 class="sr-only" id="stageTitle">The cable jungle</h2>
+      <div id="stage" class="stage">
+        <canvas id="jungle" role="img" aria-label="A procedurally grown tangle of extension cords with suspicious outlets and brass doorknobs."></canvas>
+        <div id="bubble" class="bubble" title="Bubble"></div>
+        <div class="badges" aria-hidden="true">
+          <span class="chip" id="seedChip">SEED ------</span>
+          <span class="chip goo" id="gooChip">NOT YET GLORIOUSLY STICKY</span>
+        </div>
+        <p class="stage-hint">Click the dark to plant a cord · click a doorknob to hand it over · poke Bubble</p>
+      </div>
+
+      <div class="toolbar" role="group" aria-label="Jungle tools">
+        <button class="btn primary" id="plant" type="button">🌱 Plant a cord</button>
+        <button class="btn" id="newTangle" type="button">🎲 New tangle</button>
+        <button class="btn" id="replant" type="button">↺ Replant</button>
+        <button class="btn" id="save" type="button">💾 Save picture</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+
+      <section class="card" aria-labelledby="tangleTitle">
+        <h2 id="tangleTitle">The tangle</h2>
+        <div class="sliders">
+          <label>Wiggle<input id="wiggle" type="range" min="10" max="140" value="55"></label>
+          <label>Stickiness<input id="stickiness" type="range" min="0" max="100" value="55"></label>
+          <label>Roots<input id="tangle" type="range" min="1" max="7" value="4"></label>
+        </div>
+        <div class="palettes" id="palettes" role="group" aria-label="Palette"></div>
+        <p class="small">Sliders replant the whole jungle from its seed. Your honesty is kept.</p>
+        <p class="small" id="tangleStats"></p>
+      </section>
+    </section>
+
+    <aside class="side">
+      <section class="card honesty" aria-labelledby="honestyTitle">
+        <h2 id="honestyTitle">One honest complaint</h2>
+        <div class="who">
+          <div class="portrait" id="ragathaPortrait" aria-hidden="true"></div>
+          <p><b>Ragatha</b><br><span>has to say one. Out loud.</span></p>
+        </div>
+        <p class="line" id="honestyLine">“I'm fine! The jungle is lovely! Please don't make me.”</p>
+        <button class="btn primary" id="complain" type="button">😬 Ask Ragatha to be honest</button>
+        <div class="ladder" id="ladder"><span class="dots" aria-hidden="true"></span><span class="ladder-text" role="status"></span></div>
+        <p class="small" id="honestyNote">The jungle stays cord-grey until she says it. That is the rule. Caine made it up.</p>
+      </section>
+
+      <section class="card duke" aria-labelledby="dukeTitle">
+        <h2 id="dukeTitle">The Duke of Doorknobs</h2>
+        <div class="duke-row">
+          <div class="duke-art" id="dukeArt" aria-hidden="true"></div>
+          <p class="line" id="dukeLine">“I collect exits. I have none. The collection is perfect.”</p>
+        </div>
+        <div class="cabinet" id="cabinet" role="list" aria-label="The Duke's doorknob cabinet"></div>
+        <button class="btn" id="knobNext" type="button">🤝 Hand over a doorknob</button>
+        <p class="small" id="dukeCount">0 knobs · 0 exits</p>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer class="foot">Fan-made adventure. Cords, outlets, doorknobs and dialogue are original; sounds are synthesized on the spot.
+  No exit was collected, opened, or implied. Bubble would like it noted that it ate one anyway.</footer>
+
+<script src="../../assets/cast.js"></script>
+<script src="../../assets/seed.js"></script>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

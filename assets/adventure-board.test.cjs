@@ -11,7 +11,10 @@ const live = acts.filter(a => !a.soon);
 assert.equal(board.select(acts).length, live.length);
 assert.equal(board.select(acts, '  KINGER   pocket ')[0].num, '15');
 assert.ok(board.select(acts, '', 'Create').every(a => board.category(a) === 'Create'));
-assert.equal(board.select(acts, 'Kinger', 'Stories').length, 0);
+// a search plus a mood is their intersection (computed from the manifest, so new acts don't break it)
+assert.deepEqual(board.select(acts, 'Kinger', 'Stories').map(a => a.num),
+  board.select(acts, 'Kinger').filter(a => board.category(a) === 'Stories').map(a => a.num));
+assert.equal(board.select(acts, 'Pinball Spectacular', 'Unwind').length, 0, 'a search and a mood with no act in common give an empty board');
 assert.equal(board.select(acts, 'zzzz-nothing').length, 0);
 assert.equal(board.select(acts, '', 'All', 'newest')[0].num, String(Math.max(...live.map(a => Number(a.num)))));
 assert.equal(board.choose([]), null);
