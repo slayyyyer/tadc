@@ -42,7 +42,8 @@
         top.append(icon);
         const body = document.createElement('div'); body.className = 'body';
         const number = document.createElement('div'); number.className = 'num';
-        number.textContent = `ACT ${act.num} · ${category(act)}${act.num === newest ? ' · NEWEST' : ''}`;
+        const part = act.series ? ` · ${act.series.name} ${act.series.part}/${seriesTotals[act.series.id]}` : '';
+        number.textContent = `ACT ${act.num} · ${category(act)}${part}${act.num === newest ? ' · NEWEST' : ''}`;
         const title = document.createElement('h3'); title.textContent = act.title;
         const blurb = document.createElement('p'); blurb.textContent = act.blurb;
         body.append(number, title, blurb); link.append(top, body); $('posters').append(link);
@@ -53,6 +54,11 @@
     }
     const total = acts.filter(act => !act.soon).length;
     const newest = select(acts, '', 'All', 'newest')[0]?.num;
+    // Multi-act sagas (the Toaster and Sticky trilogies) say which part a poster is.
+    const seriesTotals = acts.reduce((map, act) => {
+      if (act.series) map[act.series.id] = (map[act.series.id] || 0) + 1;
+      return map;
+    }, {});
     $('boardSearch').addEventListener('input', render);
     $('boardOrder').addEventListener('change', render);
     $('boardReset').addEventListener('click', () => {

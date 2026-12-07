@@ -35,7 +35,7 @@
     { num: '33', key: 'tadc-audition-v1', show: (v) => (num(v && v.shows) ? `${fmt(v.shows)} audition${num(v.shows) === 1 ? '' : 's'} · best: ${fmt(Math.min(16, num(v.best)))} / 16 hearts` : null) },
     { num: '34', key: 'tadc-readingroom-v1', show: (v) => (num(v && v.escapes) ? `${fmt(v.escapes)} escape${num(v.escapes) === 1 ? '' : 's'}${v.best != null ? ` · best: ${fmt(v.best)}s` : ''}` : null) },
     { num: '35', key: 'tadc-sugarbureau-v1', show: (v) => (num(v && v.filed) ? `${fmt(v.filed)} Sugar Return${num(v.filed) === 1 ? '' : 's'} filed${v.top != null ? ` · top score: ${fmt(Math.min(100, num(v.top)))} / 100` : ''}${v.best != null ? ` · fewest moves: ${fmt(v.best)}` : ''}` : null) },
-    { num: '36', key: 'tadc-cablejungle-v1', show: (v) => (num(v && v.grown) ? `${fmt(v.grown)} jungle${num(v.grown) === 1 ? '' : 's'} grown${v.best != null ? ` · stickiest: ${fmt(v.best)} cords` : ''}${num(v.honest) ? ' · one honest complaint' : ''}` : null) },
+    { num: '36', key: 'tadc-cablejungle-v1', show: (v) => (num(v && v.grown) ? `${fmt(v.grown)} jungle${num(v.grown) === 1 ? '' : 's'} grown${v.best != null ? ` · stickiest: ${fmt(v.best)} cords` : ''}${num(v.knobs) ? ` · ${fmt(v.knobs)} knob${num(v.knobs) === 1 ? '' : 's'} in cabinet B` : ''}${num(v.honest) ? ' · one honest complaint' : ''}` : null) },
     { num: '21', key: 'tadc-wordsnack-v1', show: (v) => (v && v.played ? `${fmt(v.wins)}/${fmt(v.played)} solved · streak ${fmt(v.streak)} · best streak ${fmt(v.bestStreak)}` : null) },
   ];
   function stageName(care) {

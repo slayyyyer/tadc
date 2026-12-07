@@ -50,6 +50,9 @@
     '36': 6,  // Cable Jungle generative art toy
   };
   const DEFAULT_MINUTES = 5;
+  // Acts with no finish line: a duration only means "time to get settled", so the label says so.
+  const OPEN_ENDED = ['03', '08', '12', '14', '26', '31', '36'];
+  const openEnded = (a) => OPEN_ENDED.includes(a.num);
 
   const calm = () => !!(window.CircusCalm && window.CircusCalm.get());
   const pick = (list) => list[Math.floor(Math.random() * list.length)];
@@ -253,7 +256,7 @@
     const list = dialog.querySelector('.bc-list');
     list.innerHTML = liveSuggestions.map((a) =>
       `<li><a href="${esc(a.href)}" data-num="${esc(a.num)}"><span class="ico" aria-hidden="true">${esc(a.icon || '🎪')}</span>` +
-      `<span><b>${esc(a.title)}</b></span><span class="mins">≈${actMinutes(a)} min</span></a></li>`).join('');
+      `<span><b>${esc(a.title)}</b></span><span class="mins">≈${actMinutes(a)} min${openEnded(a) ? ' · any length' : ''}</span></a></li>`).join('');
     renderStatus();
     if (voice && window.TADC?.babble && !window.TADC.quiet?.get()) { try { window.TADC.babble('caine', line, 2400); } catch (e) { /* voice is optional */ } }
   }
@@ -307,7 +310,7 @@
       `<div class="bc-choices" role="group" aria-label="Break length">${CHOICES.map((m) => `<button type="button" data-min="${m}" aria-pressed="false">${m} min</button>`).join('')}</div>` +
       '<div class="bc-caine" aria-live="polite"><b class="who">Caine:</b><span class="bc-line"></span></div>' +
       '<ul class="bc-list" aria-label="Suggested adventures"></ul>' +
-      '<p class="bc-tip">Picking an adventure starts the timer too. The countdown follows you into every act.</p>' +
+      '<p class="bc-tip">Picking an adventure starts the timer too. The countdown follows you into every act. "Any length" acts are toys with no finish line — stop whenever.</p>' +
       '<div class="bc-actions"><button type="button" class="bc-start">Start timer</button><button type="button" class="bc-stop" hidden>End break timer</button></div>' +
       '</div>';
     dialog.addEventListener('click', (e) => {
@@ -348,7 +351,7 @@
     build();
   }
 
-  window.CircusBreak = { DURATIONS, CHOICES, get, start, extend, clear, open, suggest, minutesFor: actMinutes };
+  window.CircusBreak = { DURATIONS, CHOICES, OPEN_ENDED, openEnded, get, start, extend, clear, open, suggest, minutesFor: actMinutes };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
 })();

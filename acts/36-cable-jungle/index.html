@@ -15,7 +15,7 @@
 </header>
 
 <main class="wrap">
-  <p class="eyebrow">Episode 3 · a generative art toy</p>
+  <p class="eyebrow">Sticky Saga · Episode 3 · a generative art toy</p>
   <h1>Cable Jungle</h1>
   <p class="edition">Gloriously Sticky Edition</p>
   <p class="intro">A jungle of tangled extension cords grew here overnight, and every outlet is watching.
@@ -65,6 +65,7 @@
         </div>
         <p class="line" id="honestyLine">“I'm fine! The jungle is lovely! Please don't make me.”</p>
         <button class="btn primary" id="complain" type="button">😬 Ask Ragatha to be honest</button>
+        <div class="ladder" id="ladder"><span class="dots" aria-hidden="true"></span><span class="ladder-text" role="status"></span></div>
         <p class="small" id="honestyNote">The jungle stays cord-grey until she says it. That is the rule. Caine made it up.</p>
       </section>
 
@@ -75,6 +76,7 @@
           <p class="line" id="dukeLine">“I collect exits. I have none. The collection is perfect.”</p>
         </div>
         <div class="cabinet" id="cabinet" role="list" aria-label="The Duke's doorknob cabinet"></div>
+        <button class="btn" id="knobNext" type="button">🤝 Hand over a doorknob</button>
         <p class="small" id="dukeCount">0 knobs · 0 exits</p>
       </section>
     </aside>
@@ -85,6 +87,7 @@
   No exit was collected, opened, or implied. Bubble would like it noted that it ate one anyway.</footer>
 
 <script src="../../assets/cast.js"></script>
+<script src="../../assets/seed.js"></script>
 <script src="model.js"></script>
 <script src="app.js"></script>
 </body>

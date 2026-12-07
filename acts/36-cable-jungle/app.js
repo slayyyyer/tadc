@@ -10,11 +10,12 @@
   const say = T.say || function () {};
   const sfx = T.sfx || function () {};
   const confetti = T.confetti || function () {};
-  const records = T.records || { count() {}, best() {} };
+  const records = T.records || { read() { return {}; }, count() {}, best() {} };
   const $ = (sel) => document.querySelector(sel);
   const TAU = Math.PI * 2;
   const LEDGER = 'tadc-cablejungle-v1';
   const MAX_SPROUTS = 12;
+  const MAX_SAP = 320; // Bubble's splats are pruned, so a long session cannot outgrow the drawing loop
   const calm = () => !!(window.CircusCalm && window.CircusCalm.get());
   const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
@@ -31,6 +32,9 @@
     honest: false, presses: 0, collected: new Set(),
     drips: [], lastDrip: 0, dust: [], tallied: new Set(),
   };
+
+  // A returning visitor keeps the sticky jungle they earned: the ledger remembers the complaint.
+  state.honest = Number((records.read(LEDGER) || {}).honest) >= 1;
 
   // ── the guest NPC ──
   const DUKE_SVG = `
@@ -100,6 +104,23 @@
       (st.sprouts ? ` · ${st.sprouts} planted by you` : '');
   }
 
+  function paintLadder() {
+    const done = state.honest ? 3 : Math.min(3, state.presses);
+    $('#ladder').querySelector('.dots').innerHTML = [0, 1, 2]
+      .map((i) => `<i class="${i < done ? 'on' : ''}"></i>`).join('');
+    $('#ladder').querySelector('.ladder-text').textContent = state.honest
+      ? 'Honest, out loud. The rest of the circus is still pretending.'
+      : `${done} of 3 deflections · she is still being nice about it`;
+  }
+
+  function applyHonestLook() {
+    if (!state.honest) return;
+    const btn = $('#complain');
+    btn.textContent = '😌 Ask her to say it again';
+    btn.classList.add('done');
+    $('#honestyNote').textContent = 'One complaint, out loud. The sap went gold. She is not sorry.';
+  }
+
   function renderCabinet() {
     const knobs = state.jungle.outlets.filter((o) => o.knob);
     const box = $('#cabinet');
@@ -117,6 +138,13 @@
     add('exit', 'Empty slot, labelled EXIT. It stays empty.', J.DUKE.exit);
     $('#dukeCount').textContent = `${state.collected.size} / ${knobs.length} knobs · 0 exits` +
       (knobs.length ? '' : ' · a bold tangle');
+    // The painted knobs cannot take focus, so this button is the keyboard way to hand one over.
+    const next = $('#knobNext');
+    if (next) {
+      const left = knobs.filter((o) => !o.taken).length;
+      next.disabled = left === 0;
+      next.textContent = left ? `🤝 Hand over a doorknob (${left} left)` : '🤝 The cabinet is full';
+    }
   }
 
   function dukeTalk(line) {
@@ -197,12 +225,19 @@
       : `Handed over. The Duke adds it to cabinet B. It is still not an exit.`);
   }
 
+  // The keyboard equivalent of clicking a knob in the canvas.
+  function collectNext() {
+    const next = state.jungle.outlets.filter((o) => o.knob && !o.taken)[0];
+    if (next) collect(next); else sfx('honk');
+  }
+
   // ── the twist ──
   function complain() {
     const step = J.complaintStep(state.presses);
     state.presses = step.presses;
     $('#honestyLine').textContent = `“${step.line}”`;
     $('#honestyLine').classList.toggle('ok', step.honest);
+    paintLadder();
     say($('#ragathaPortrait'), step.line, 8000, { voice: 'ragatha' });
     if (step.honest && !state.honest) {
       state.honest = true;
@@ -539,6 +574,7 @@
       y: Math.max(0.02, Math.min(0.98, (br.top + br.height / 2 - r.top) / r.height)),
       r: 0.024, phase: Math.random() * TAU,
     });
+    if (state.jungle.sap.length > MAX_SAP) state.jungle.sap.splice(0, state.jungle.sap.length - MAX_SAP);
     refreshChips();
     setStatus('Bubble tasted the jungle and left some of itself behind. It is very proud.');
   });
@@ -572,6 +608,7 @@
   });
   $('#replant').addEventListener('click', () => { regrow(); sfx('pop'); });
   $('#complain').addEventListener('click', complain);
+  $('#knobNext').addEventListener('click', collectNext);
 
   const sliders = [['#wiggle', 'wiggle', 100], ['#stickiness', 'stickiness', 100], ['#tangle', 'tangle', 1]];
   for (const [sel, key, scale] of sliders) {
@@ -610,6 +647,8 @@
   // ── go ──
   resizeCanvas();
   addEventListener('resize', resizeCanvas);
+  applyHonestLook();
+  paintLadder();
   regrow();
   dukeTalk(J.DUKE.greet);
 
@@ -618,7 +657,7 @@
     if (canvas.clientWidth !== view.w || canvas.clientHeight !== view.h) resizeCanvas();
     const still = calm();
     const t = still ? 0 : now;
-    state.reveal = Math.min(1, (now - state.revealedAt) / 1500);
+    state.reveal = still ? 1 : Math.min(1, (now - state.revealedAt) / 1500);
     draw(t);
     driftBubble(t);
     if (!still) tickDrips(now);
